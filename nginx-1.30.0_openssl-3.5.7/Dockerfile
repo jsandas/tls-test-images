@@ -21,6 +21,8 @@ RUN openssl req -x509 -newkey mldsa44 \
     -keyout /etc/nginx/conf.d/cert-mldsa.key \
     -out /etc/nginx/conf.d/cert-mldsa.pem
 
+RUN openssl dhparam -out /etc/nginx/conf.d/dhparam.pem 4096
+
 COPY default.conf /etc/nginx/conf.d/default.conf
 
 # CMD ["/etc/nginx/sbin.d/nginx", "-g", "daemon off;"]
